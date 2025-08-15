@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Paneli - Elohab Bölümü{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1><i class="fas fa-tachometer-alt me-2"></i>Admin Paneli</h1>
+                <a href="{{ url_for('admin_logout') }}" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- İstatistikler -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>{{ courses|length }}</h4>
+                            <p class="mb-0">Toplam Ders</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-book fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>{{ notes|length }}</h4>
+                            <p class="mb-0">Toplam Not</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-sticky-note fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>{{ questions|length }}</h4>
+                            <p class="mb-0">Toplam Soru</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-question fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>{{ projects|length }}</h4>
+                            <p class="mb-0">Toplam Proje</p>
+                        </div>
+                        <div>
+                            <i class="fas fa-project-diagram fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ana İçerik -->
+    <div class="row">
+        <!-- Dersler -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-book me-2"></i>Dersler
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if courses %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Ders Adı</th>
+                                        <th>Sınıf</th>
+                                        <th>Açıklama</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for course in courses %}
+                                    <tr>
+                                        <td>{{ course.name }}</td>
+                                        <td><span class="badge bg-secondary">{{ course.grade }}. Sınıf</span></td>
+                                        <td>{{ course.description[:50] }}...</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Henüz ders eklenmemiş.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ders Notları -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-sticky-note me-2"></i>Ders Notları
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if notes %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Başlık</th>
+                                        <th>Ders</th>
+                                        <th>İçerik</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for note in notes %}
+                                    <tr>
+                                        <td>{{ note.title }}</td>
+                                        <td>{{ note.course.name }}</td>
+                                        <td>{{ note.content[:50] }}...</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Henüz not eklenmemiş.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Çıkmış Sorular -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-question me-2"></i>Çıkmış Sorular
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if questions %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Soru</th>
+                                        <th>Ders</th>
+                                        <th>Yıl</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for question in questions %}
+                                    <tr>
+                                        <td>{{ question.question_text[:50] }}...</td>
+                                        <td>{{ question.course.name }}</td>
+                                        <td>{{ question.year }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Henüz soru eklenmemiş.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Projeler -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-project-diagram me-2"></i>Projeler
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if projects %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Başlık</th>
+                                        <th>Sınıf</th>
+                                        <th>Açıklama</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for project in projects %}
+                                    <tr>
+                                        <td>{{ project.title }}</td>
+                                        <td><span class="badge bg-secondary">{{ project.grade }}. Sınıf</span></td>
+                                        <td>{{ project.description[:50] }}...</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Henüz proje eklenmemiş.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mentorlar -->
+        <div class="col-md-12 mb-4">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2"></i>Mentorlar
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if mentors %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Mentor Adı</th>
+                                        <th>Uzmanlık Alanı</th>
+                                        <th>Açıklama</th>
+                                        <th>İletişim</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for mentor in mentors %}
+                                    <tr>
+                                        <td>{{ mentor.mentor_name }}</td>
+                                        <td>{{ mentor.subject }}</td>
+                                        <td>{{ mentor.description[:50] }}...</td>
+                                        <td>{{ mentor.contact }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">Henüz mentor eklenmemiş.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hızlı İşlemler -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-tools me-2"></i>Hızlı İşlemler
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-primary w-100" disabled>
+                                <i class="fas fa-plus me-2"></i>Yeni Ders Ekle
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-success w-100" disabled>
+                                <i class="fas fa-plus me-2"></i>Yeni Not Ekle
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-warning w-100" disabled>
+                                <i class="fas fa-plus me-2"></i>Yeni Soru Ekle
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-info w-100" disabled>
+                                <i class="fas fa-plus me-2"></i>Yeni Proje Ekle
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-secondary w-100" disabled>
+                                <i class="fas fa-plus me-2"></i>Yeni Mentor Ekle
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-dark w-100" disabled>
+                                <i class="fas fa-database me-2"></i>Veritabanı Yedekle
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-primary w-100" disabled>
+                                <i class="fas fa-cog me-2"></i>Ayarlar
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-success w-100" disabled>
+                                <i class="fas fa-chart-bar me-2"></i>Raporlar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

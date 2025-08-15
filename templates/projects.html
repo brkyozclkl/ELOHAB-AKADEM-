@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Projeler - Elohab Bölümü{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Projeler</li>
+                </ol>
+            </nav>
+            
+            <h1 class="mb-4">Projeler</h1>
+            
+            <!-- Filtre -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form method="GET" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="grade" class="form-label">Sınıf Seçin:</label>
+                            <select class="form-select" id="grade" name="grade">
+                                <option value="">Tüm Sınıflar</option>
+                                <option value="1" {% if selected_grade == 1 %}selected{% endif %}>1. Sınıf</option>
+                                <option value="2" {% if selected_grade == 2 %}selected{% endif %}>2. Sınıf</option>
+                                <option value="3" {% if selected_grade == 3 %}selected{% endif %}>3. Sınıf</option>
+                                <option value="4" {% if selected_grade == 4 %}selected{% endif %}>4. Sınıf</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <button type="submit" class="btn btn-warning me-2">
+                                <i class="fas fa-filter me-1"></i>Filtrele
+                            </button>
+                            <a href="{{ url_for('projects') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>Temizle
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Projeler -->
+            {% if projects %}
+                <div class="row">
+                    {% for project in projects %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-warning">{{ project.title }}</h5>
+                                <p class="card-text">{{ project.description[:150] }}{% if project.description|length > 150 %}...{% endif %}</p>
+                                <div class="mb-3">
+                                    <span class="badge bg-warning">{{ project.grade }}. Sınıf</span>
+                                    {% if project.file_path %}
+                                        <span class="badge bg-success">Dosya Mevcut</span>
+                                    {% endif %}
+                                </div>
+                                <button class="btn btn-warning btn-sm w-100" data-bs-toggle="modal" data-bs-target="#projectModal{{ project.id }}">
+                                    <i class="fas fa-eye me-1"></i>Detayı Görüntüle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Modal -->
+                    <div class="modal fade" id="projectModal{{ project.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">{{ project.title }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <span class="badge bg-warning me-2">{{ project.grade }}. Sınıf</span>
+                                        {% if project.file_path %}
+                                            <span class="badge bg-success">Dosya Mevcut</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="project-content">
+                                        <h6 class="text-primary">Proje Açıklaması:</h6>
+                                        <p>{{ project.description }}</p>
+                                        
+                                        {% if project.file_path %}
+                                            <div class="mt-3">
+                                                <h6 class="text-success">Proje Dosyası:</h6>
+                                                <p><i class="fas fa-file me-2"></i>{{ project.file_path }}</p>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                    {% if project.file_path %}
+                                        <button type="button" class="btn btn-success">
+                                            <i class="fas fa-download me-1"></i>Dosyayı İndir
+                                        </button>
+                                    {% endif %}
+                                    <button type="button" class="btn btn-warning">
+                                        <i class="fas fa-code me-1"></i>Kod Görüntüle
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Seçilen kriterlere uygun proje bulunamadı.
+                </div>
+            {% endif %}
+            
+            <!-- Sınıf Bazlı Proje Önerileri -->
+            <div class="mt-5">
+                <h3>Sınıf Bazlı Proje Önerileri</h3>
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="text-primary">1. Sınıf</h5>
+                                <ul class="list-unstyled">
+                                    <li>LED Kontrol Sistemi</li>
+                                    <li>Basit Sensör Uygulaması</li>
+                                    <li>DC Motor Kontrolü</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="text-success">2. Sınıf</h5>
+                                <ul class="list-unstyled">
+                                    <li>Bluetooth Kontrol Sistemi</li>
+                                    <li>WiFi Sensör Ağı</li>
+                                    <li>Güç Elektroniği Devresi</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="text-warning">3. Sınıf</h5>
+                                <ul class="list-unstyled">
+                                    <li>IoT Cihaz Tasarımı</li>
+                                    <li>Görüntü İşleme Uygulaması</li>
+                                    <li>RFID Sistem Tasarımı</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body text-center">
+                                <h5 class="text-danger">4. Sınıf</h5>
+                                <ul class="list-unstyled">
+                                    <li>Bitirme Projesi</li>
+                                    <li>Endüstriyel Uygulama</li>
+                                    <li>Ar-Ge Projesi</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

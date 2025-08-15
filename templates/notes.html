@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Ders Notları - Elohab Bölümü{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Ana Sayfa</a></li>
+                    <li class="breadcrumb-item active">Ders Notları</li>
+                </ol>
+            </nav>
+            
+            <h1 class="mb-4">Ders Notları</h1>
+            
+            <!-- Filtre -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form method="GET" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="course_id" class="form-label">Ders Seçin:</label>
+                            <select class="form-select" id="course_id" name="course_id">
+                                <option value="">Tüm Dersler</option>
+                                {% for course in courses %}
+                                <option value="{{ course.id }}" {% if selected_course == course.id %}selected{% endif %}>
+                                    {{ course.name }} ({{ course.grade }}. Sınıf)
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary me-2">
+                                <i class="fas fa-filter me-1"></i>Filtrele
+                            </button>
+                            <a href="{{ url_for('notes') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times me-1"></i>Temizle
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Notlar -->
+            {% if notes %}
+                <div class="row">
+                    {% for note in notes %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title text-primary">{{ note.title }}</h5>
+                                <p class="card-text">{{ note.content[:150] }}{% if note.content|length > 150 %}...{% endif %}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-info">{{ note.course.name }}</span>
+                                    <span class="badge bg-secondary">{{ note.course.grade }}. Sınıf</span>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#noteModal{{ note.id }}">
+                                    <i class="fas fa-eye me-1"></i>Detayı Görüntüle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Modal -->
+                    <div class="modal fade" id="noteModal{{ note.id }}" tabindex="-1">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">{{ note.title }}</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <span class="badge bg-info me-2">{{ note.course.name }}</span>
+                                        <span class="badge bg-secondary">{{ note.course.grade }}. Sınıf</span>
+                                    </div>
+                                    <div class="note-content">
+                                        {{ note.content|safe }}
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                    <button type="button" class="btn btn-primary">
+                                        <i class="fas fa-download me-1"></i>İndir
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Seçilen kriterlere uygun ders notu bulunamadı.
+                </div>
+            {% endif %}
+            
+            <!-- İstatistikler -->
+            <div class="mt-5">
+                <h3>Not İstatistikleri</h3>
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h4 class="text-primary">{{ notes|length }}</h4>
+                                <p class="card-text">Toplam Not</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h4 class="text-success">{{ courses|length }}</h4>
+                                <p class="card-text">Toplam Ders</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h4 class="text-warning">4</h4>
+                                <p class="card-text">Sınıf Sayısı</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <h4 class="text-info">{{ notes|length // courses|length if courses else 0 }}</h4>
+                                <p class="card-text">Ders Başına Not</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
