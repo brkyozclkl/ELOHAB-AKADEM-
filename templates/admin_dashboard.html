@@ -1,174 +1,283 @@
 {% extends "base.html" %}
 
-{% block title %}Admin Paneli - Elohab Bölümü{% endblock %}
+{% block title %}Admin Dashboard - Elohab Akademi{% endblock %}
 
 {% block content %}
-<div class="container-fluid py-4">
-    <!-- Header -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="d-flex justify-content-between align-items-center">
-                <h1><i class="fas fa-tachometer-alt me-2"></i>Admin Paneli</h1>
-                <a href="{{ url_for('admin_logout') }}" class="btn btn-danger">
-                    <i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap
-                </a>
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-cog me-3"></i>
+                    Admin Dashboard
+                </h1>
+                <p class="lead mb-4">
+                    Elohab Akademi platform yönetimi ve içerik kontrolü
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-light">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active text-light" aria-current="page">Admin Panel</li>
+                    </ol>
+                </nav>
             </div>
         </div>
     </div>
-    
-    <!-- İstatistikler -->
-    <div class="row mb-4">
-        <div class="col-md-3 mb-3">
-            <div class="card bg-primary text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4>{{ courses|length }}</h4>
-                            <p class="mb-0">Toplam Ders</p>
-                        </div>
-                        <div>
-                            <i class="fas fa-book fa-2x"></i>
-                        </div>
+</section>
+
+<!-- Dashboard Content -->
+<section class="py-5">
+    <div class="container">
+        <!-- İstatistikler -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card text-center feature-card">
+                    <div class="card-body">
+                        <i class="fas fa-users fa-3x text-success mb-3"></i>
+                        <h3 class="text-success">{{ users|length }}</h3>
+                        <p class="text-muted mb-0">Toplam Kullanıcı</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center feature-card">
+                    <div class="card-body">
+                        <i class="fas fa-book fa-3x text-success mb-3"></i>
+                        <h3 class="text-success">{{ courses|length }}</h3>
+                        <p class="text-muted mb-0">Toplam Ders</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center feature-card">
+                    <div class="card-body">
+                        <i class="fas fa-sticky-note fa-3x text-success mb-3"></i>
+                        <h3 class="text-success">{{ notes|length }}</h3>
+                        <p class="text-muted mb-0">Toplam Not</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center feature-card">
+                    <div class="card-body">
+                        <i class="fas fa-question-circle fa-3x text-success mb-3"></i>
+                        <h3 class="text-success">{{ questions|length }}</h3>
+                        <p class="text-muted mb-0">Toplam Soru</p>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
-            <div class="card bg-success text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4>{{ notes|length }}</h4>
-                            <p class="mb-0">Toplam Not</p>
-                        </div>
-                        <div>
-                            <i class="fas fa-sticky-note fa-2x"></i>
-                        </div>
-                    </div>
+
+        <!-- Kullanıcı Yönetimi -->
+        <div class="card feature-card mb-5">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-users me-2"></i>
+                    Kullanıcı Yönetimi
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th>ID</th>
+                                <th>Kullanıcı Adı</th>
+                                <th>E-posta</th>
+                                <th>Admin</th>
+                                <th>Kayıt Tarihi</th>
+                                <th>Son Giriş</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>
+                                    <strong>{{ user.username }}</strong>
+                                    {% if user.is_admin %}
+                                        <span class="badge bg-danger ms-2">Admin</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    {% if user.is_admin %}
+                                        <i class="fas fa-check-circle text-success"></i>
+                                    {% else %}
+                                        <i class="fas fa-times-circle text-muted"></i>
+                                    {% endif %}
+                                </td>
+                                <td>{{ user.created_at.strftime('%d.%m.%Y') if user.created_at else 'N/A' }}</td>
+                                <td>{{ user.last_login.strftime('%d.%m.%Y %H:%M') if user.last_login else 'Hiç giriş yapmamış' }}</td>
+                                <td>
+                                    {% if not user.is_admin %}
+                                    <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}" 
+                                          style="display: inline;" 
+                                          onsubmit="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')">
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash me-1"></i>Sil
+                                        </button>
+                                    </form>
+                                    {% else %}
+                                    <span class="text-muted">Admin silinemez</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
-            <div class="card bg-warning text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4>{{ questions|length }}</h4>
-                            <p class="mb-0">Toplam Soru</p>
-                        </div>
-                        <div>
-                            <i class="fas fa-question fa-2x"></i>
-                        </div>
+
+        <!-- Ders Yönetimi -->
+        <div class="card feature-card mb-5">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-book me-2"></i>
+                    Ders Yönetimi
+                </h4>
+            </div>
+            <div class="card-body">
+                <!-- Yeni Ders Ekleme -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h5 class="text-success mb-3">
+                            <i class="fas fa-plus me-2"></i>
+                            Yeni Ders Ekle
+                        </h5>
+                        <form method="POST" action="{{ url_for('add_course') }}" class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="name" placeholder="Ders Adı" required>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" name="grade" required>
+                                    <option value="">Sınıf</option>
+                                    <option value="1">1. Sınıf</option>
+                                    <option value="2">2. Sınıf</option>
+                                    <option value="3">3. Sınıf</option>
+                                    <option value="4">4. Sınıf</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" name="semester" required>
+                                    <option value="">Yarıyıl</option>
+                                    <option value="Güz">Güz</option>
+                                    <option value="Bahar">Bahar</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="description" placeholder="Açıklama" required>
+                            </div>
+                            <div class="col-md-1">
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </form>
                     </div>
+                </div>
+
+                <!-- Ders Listesi -->
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th>ID</th>
+                                <th>Ders Adı</th>
+                                <th>Sınıf</th>
+                                <th>Yarıyıl</th>
+                                <th>Açıklama</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for course in courses %}
+                            <tr>
+                                <td>{{ course.id }}</td>
+                                <td><strong>{{ course.name }}</strong></td>
+                                <td><span class="badge bg-primary">{{ course.grade }}. Sınıf</span></td>
+                                <td>
+                                    {% if course.semester == 'Güz' %}
+                                        <span class="badge bg-warning text-dark">{{ course.semester }}</span>
+                                    {% else %}
+                                        <span class="badge bg-info">{{ course.semester }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ course.description }}</td>
+                                <td>
+                                    <form method="POST" action="{{ url_for('delete_course', course_id=course.id) }}" 
+                                          style="display: inline;" 
+                                          onsubmit="return confirm('Bu dersi silmek istediğinizden emin misiniz?')">
+                                        <button type="submit" class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash me-1"></i>Sil
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
-            <div class="card bg-info text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h4>{{ projects|length }}</h4>
-                            <p class="mb-0">Toplam Proje</p>
-                        </div>
-                        <div>
-                            <i class="fas fa-project-diagram fa-2x"></i>
-                        </div>
+
+        <!-- İçerik Yönetimi -->
+        <div class="row g-4">
+            <!-- Notlar -->
+            <div class="col-md-6">
+                <div class="card feature-card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-sticky-note me-2"></i>
+                            Ders Notları ({{ notes|length }})
+                        </h5>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Ana İçerik -->
-    <div class="row">
-        <!-- Dersler -->
-        <div class="col-md-6 mb-4">
-            <div class="card">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-book me-2"></i>Dersler
-                    </h5>
-                </div>
-                <div class="card-body">
-                    {% if courses %}
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-sm">
-                                <thead>
-                                    <tr>
-                                        <th>Ders Adı</th>
-                                        <th>Sınıf</th>
-                                        <th>Açıklama</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for course in courses %}
-                                    <tr>
-                                        <td>{{ course.name }}</td>
-                                        <td><span class="badge bg-secondary">{{ course.grade }}. Sınıf</span></td>
-                                        <td>{{ course.description[:50] }}...</td>
-                                    </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    {% else %}
-                        <p class="text-muted">Henüz ders eklenmemiş.</p>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-        
-        <!-- Ders Notları -->
-        <div class="col-md-6 mb-4">
-            <div class="card">
-                <div class="card-header bg-success text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-sticky-note me-2"></i>Ders Notları
-                    </h5>
-                </div>
-                <div class="card-body">
-                    {% if notes %}
-                        <div class="table-responsive">
-                            <table class="table table-sm">
-                                <thead>
+                                <thead class="table-success">
                                     <tr>
                                         <th>Başlık</th>
                                         <th>Ders</th>
-                                        <th>İçerik</th>
+                                        <th>Tarih</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% for note in notes %}
+                                    {% for note in notes[:5] %}
                                     <tr>
                                         <td>{{ note.title }}</td>
                                         <td>{{ note.course.name }}</td>
-                                        <td>{{ note.content[:50] }}...</td>
+                                        <td>{{ note.created_at.strftime('%d.%m.%Y') if note.created_at else 'N/A' }}</td>
                                     </tr>
                                     {% endfor %}
                                 </tbody>
                             </table>
                         </div>
-                    {% else %}
-                        <p class="text-muted">Henüz not eklenmemiş.</p>
-                    {% endif %}
+                        {% if notes|length > 5 %}
+                        <div class="text-center mt-3">
+                            <small class="text-muted">Ve {{ notes|length - 5 }} not daha...</small>
+                        </div>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
-        </div>
-        
-        <!-- Çıkmış Sorular -->
-        <div class="col-md-6 mb-4">
-            <div class="card">
-                <div class="card-header bg-warning text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-question me-2"></i>Çıkmış Sorular
-                    </h5>
-                </div>
-                <div class="card-body">
-                    {% if questions %}
+
+            <!-- Sorular -->
+            <div class="col-md-6">
+                <div class="card feature-card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-question-circle me-2"></i>
+                            Çıkmış Sorular ({{ questions|length }})
+                        </h5>
+                    </div>
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-sm">
-                                <thead>
+                                <thead class="table-success">
                                     <tr>
                                         <th>Soru</th>
                                         <th>Ders</th>
@@ -176,7 +285,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% for question in questions %}
+                                    {% for question in questions[:5] %}
                                     <tr>
                                         <td>{{ question.question_text[:50] }}...</td>
                                         <td>{{ question.course.name }}</td>
@@ -186,67 +295,73 @@
                                 </tbody>
                             </table>
                         </div>
-                    {% else %}
-                        <p class="text-muted">Henüz soru eklenmemiş.</p>
-                    {% endif %}
+                        {% if questions|length > 5 %}
+                        <div class="text-center mt-3">
+                            <small class="text-muted">Ve {{ questions|length - 5 }} soru daha...</small>
+                        </div>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </div>
-        
-        <!-- Projeler -->
-        <div class="col-md-6 mb-4">
-            <div class="card">
-                <div class="card-header bg-info text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-project-diagram me-2"></i>Projeler
-                    </h5>
-                </div>
-                <div class="card-body">
-                    {% if projects %}
+
+        <!-- Projeler ve Mentorlar -->
+        <div class="row g-4 mt-4">
+            <!-- Projeler -->
+            <div class="col-md-6">
+                <div class="card feature-card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-project-diagram me-2"></i>
+                            Projeler ({{ projects|length }})
+                        </h5>
+                    </div>
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-sm">
-                                <thead>
+                                <thead class="table-success">
                                     <tr>
                                         <th>Başlık</th>
                                         <th>Sınıf</th>
-                                        <th>Açıklama</th>
+                                        <th>Tarih</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {% for project in projects %}
+                                    {% for project in projects[:5] %}
                                     <tr>
                                         <td>{{ project.title }}</td>
-                                        <td><span class="badge bg-secondary">{{ project.grade }}. Sınıf</span></td>
-                                        <td>{{ project.description[:50] }}...</td>
+                                        <td>{{ project.grade }}. Sınıf</td>
+                                        <td>{{ project.created_at.strftime('%d.%m.%Y') if project.created_at else 'N/A' }}</td>
                                     </tr>
                                     {% endfor %}
                                 </tbody>
                             </table>
                         </div>
-                    {% else %}
-                        <p class="text-muted">Henüz proje eklenmemiş.</p>
-                    {% endif %}
+                        {% if projects|length > 5 %}
+                        <div class="text-center mt-3">
+                            <small class="text-muted">Ve {{ projects|length - 5 }} proje daha...</small>
+                        </div>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
-        </div>
-        
-        <!-- Mentorlar -->
-        <div class="col-md-12 mb-4">
-            <div class="card">
-                <div class="card-header bg-secondary text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-users me-2"></i>Mentorlar
-                    </h5>
-                </div>
-                <div class="card-body">
-                    {% if mentors %}
+
+            <!-- Mentorlar -->
+            <div class="col-md-6">
+                <div class="card feature-card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-users me-2"></i>
+                            Mentorlar ({{ mentors|length }})
+                        </h5>
+                    </div>
+                    <div class="card-body">
                         <div class="table-responsive">
                             <table class="table table-sm">
-                                <thead>
+                                <thead class="table-success">
                                     <tr>
-                                        <th>Mentor Adı</th>
-                                        <th>Uzmanlık Alanı</th>
-                                        <th>Açıklama</th>
+                                        <th>Ad</th>
+                                        <th>Konu</th>
                                         <th>İletişim</th>
                                     </tr>
                                 </thead>
@@ -255,78 +370,38 @@
                                     <tr>
                                         <td>{{ mentor.mentor_name }}</td>
                                         <td>{{ mentor.subject }}</td>
-                                        <td>{{ mentor.description[:50] }}...</td>
                                         <td>{{ mentor.contact }}</td>
                                     </tr>
                                     {% endfor %}
                                 </tbody>
                             </table>
                         </div>
-                    {% else %}
-                        <p class="text-muted">Henüz mentor eklenmemiş.</p>
-                    {% endif %}
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    
-    <!-- Hızlı İşlemler -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header bg-dark text-white">
-                    <h5 class="mb-0">
-                        <i class="fas fa-tools me-2"></i>Hızlı İşlemler
-                    </h5>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-primary w-100" disabled>
-                                <i class="fas fa-plus me-2"></i>Yeni Ders Ekle
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-success w-100" disabled>
-                                <i class="fas fa-plus me-2"></i>Yeni Not Ekle
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-warning w-100" disabled>
-                                <i class="fas fa-plus me-2"></i>Yeni Soru Ekle
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-info w-100" disabled>
-                                <i class="fas fa-plus me-2"></i>Yeni Proje Ekle
-                            </button>
-                        </div>
-                    </div>
-                    <div class="row mt-3">
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-secondary w-100" disabled>
-                                <i class="fas fa-plus me-2"></i>Yeni Mentor Ekle
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-dark w-100" disabled>
-                                <i class="fas fa-database me-2"></i>Veritabanı Yedekle
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-outline-primary w-100" disabled>
-                                <i class="fas fa-cog me-2"></i>Ayarlar
-                            </button>
-                        </div>
-                        <div class="col-md-3 mb-3">
-                            <button class="btn btn-outline-success w-100" disabled>
-                                <i class="fas fa-chart-bar me-2"></i>Raporlar
-                            </button>
+
+        <!-- Hızlı İşlemler -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-0" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                    <div class="card-body text-center">
+                        <h4 class="text-dark mb-4">
+                            <i class="fas fa-rocket me-2 text-success"></i>
+                            Hızlı İşlemler
+                        </h4>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="{{ url_for('index') }}" class="btn btn-success">
+                                <i class="fas fa-home me-2"></i>Ana Sayfaya Dön
+                            </a>
+                            <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-success">
+                                <i class="fas fa-sign-out-alt me-2"></i>Çıkış Yap
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %} 

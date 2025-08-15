@@ -1,77 +1,194 @@
 {% extends "base.html" %}
 
-{% block title %}{{ grade }}. Sınıf - Elohab Bölümü{% endblock %}
+{% block title %}{{ grade }}. Sınıf Dersleri - Elohab Akademi{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row">
-        <div class="col-12">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Ana Sayfa</a></li>
-                    <li class="breadcrumb-item active">{{ grade }}. Sınıf</li>
-                </ol>
-            </nav>
-            
-            <h1 class="mb-4">{{ grade }}. Sınıf Dersleri</h1>
-            
-            {% if courses %}
-                <div class="row">
-                    {% for course in courses %}
-                    <div class="col-md-6 col-lg-4 mb-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body">
-                                <h5 class="card-title text-primary">{{ course.name }}</h5>
-                                <p class="card-text">{{ course.description }}</p>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="badge bg-secondary">{{ grade }}. Sınıf</span>
-                                    <div>
-                                        <a href="{{ url_for('notes', course_id=course.id) }}" class="btn btn-sm btn-outline-primary me-2">
-                                            <i class="fas fa-book me-1"></i>Notlar
-                                        </a>
-                                        <a href="{{ url_for('questions', course_id=course.id) }}" class="btn btn-sm btn-outline-success">
-                                            <i class="fas fa-question me-1"></i>Sorular
-                                        </a>
-                                    </div>
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-book-open me-3"></i>
+                    {{ grade }}. Sınıf Dersleri
+                </h1>
+                <p class="lead mb-4">
+                    {{ grade }}. sınıf öğrencileri için özel olarak hazırlanmış ders programı, 
+                    notlar ve çıkmış sorular
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-light">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active text-light" aria-current="page">{{ grade }}. Sınıf</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dersler Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="h3 text-dark">
+                        <i class="fas fa-list me-2 text-success"></i>
+                        Toplam {{ courses|length }} Ders
+                    </h2>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-success">
+                        <i class="fas fa-arrow-left me-2"></i>Ana Sayfaya Dön
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Güz Yarıyılı -->
+        {% set güz_dersleri = courses|selectattr('semester', 'equalto', 'Güz')|list %}
+        {% if güz_dersleri %}
+        <div class="mb-5">
+            <h3 class="h4 text-success mb-4">
+                <i class="fas fa-leaf me-2"></i>
+                Güz Yarıyılı ({{ grade }}. Sınıf)
+            </h3>
+            <div class="row g-4">
+                {% for course in güz_dersleri %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 feature-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title text-success">{{ course.name }}</h5>
+                                <span class="badge bg-success">{{ course.credits }} AKTS</span>
+                            </div>
+                            <p class="card-text text-muted">{{ course.description }}</p>
+                            <div class="mt-auto">
+                                <div class="d-grid gap-2">
+                                    <a href="{{ url_for('notes', course_id=course.id) }}" class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-sticky-note me-2"></i>Ders Notları
+                                    </a>
+                                    <a href="{{ url_for('questions', course_id=course.id) }}" class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-question-circle me-2"></i>Çıkmış Sorular
+                                    </a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    {% endfor %}
                 </div>
-            {% else %}
-                <div class="alert alert-info">
-                    <i class="fas fa-info-circle me-2"></i>
-                    Bu sınıf için henüz ders eklenmemiş.
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Bahar Yarıyılı -->
+        {% set bahar_dersleri = courses|selectattr('semester', 'equalto', 'Bahar')|list %}
+        {% if bahar_dersleri %}
+        <div class="mb-5">
+            <h3 class="h4 text-success mb-4">
+                <i class="fas fa-sun me-2"></i>
+                Bahar Yarıyılı ({{ grade }}. Sınıf)
+            </h3>
+            <div class="row g-4">
+                {% for course in bahar_dersleri %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 feature-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title text-success">{{ course.name }}</h5>
+                                <span class="badge bg-success">{{ course.credits }} AKTS</span>
+                            </div>
+                            <p class="card-text text-muted">{{ course.description }}</p>
+                            <div class="mt-auto">
+                                <div class="d-grid gap-2">
+                                    <a href="{{ url_for('notes', course_id=course.id) }}" class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-sticky-note me-2"></i>Ders Notları
+                                    </a>
+                                    <a href="{{ url_for('questions', course_id=course.id) }}" class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-question-circle me-2"></i>Çıkmış Sorular
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            {% endif %}
-            
-            <div class="mt-5">
-                <h3>Hızlı Erişim</h3>
-                <div class="row">
-                    <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('notes') }}" class="btn btn-primary w-100">
-                            <i class="fas fa-book me-2"></i>Tüm Ders Notları
-                        </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Özet Bilgiler -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card bg-light border-0">
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-book fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">{{ courses|length }}</h4>
+                                    <p class="text-muted mb-0">Toplam Ders</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-leaf fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">{{ güz_dersleri|length }}</h4>
+                                    <p class="text-muted mb-0">Güz Dersleri</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-sun fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">{{ bahar_dersleri|length }}</h4>
+                                    <p class="text-muted mb-0">Bahar Dersleri</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-graduation-cap fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">{{ courses|sum(attribute='credits') }}</h4>
+                                    <p class="text-muted mb-0">Toplam AKTS</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('questions') }}" class="btn btn-success w-100">
-                            <i class="fas fa-question me-2"></i>Tüm Çıkmış Sorular
-                        </a>
-                    </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('projects', grade=grade) }}" class="btn btn-warning w-100">
-                            <i class="fas fa-project-diagram me-2"></i>{{ grade }}. Sınıf Projeleri
-                        </a>
-                    </div>
-                    <div class="col-md-3 mb-3">
-                        <a href="{{ url_for('mentorship') }}" class="btn btn-info w-100">
-                            <i class="fas fa-users me-2"></i>Mentorluk
-                        </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hızlı Linkler -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-0" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                    <div class="card-body text-center">
+                        <h4 class="text-dark mb-4">
+                            <i class="fas fa-rocket me-2 text-success"></i>
+                            Hızlı Erişim
+                        </h4>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="{{ url_for('grade_page', grade=1) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>1. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('grade_page', grade=2) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>2. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('grade_page', grade=3) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>3. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('grade_page', grade=4) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>4. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('projects', grade=grade) }}" class="btn btn-success">
+                                <i class="fas fa-project-diagram me-2"></i>{{ grade }}. Sınıf Projeleri
+                            </a>
+                            <a href="{{ url_for('mentorship') }}" class="btn btn-success">
+                                <i class="fas fa-users me-2"></i>Mentorluk Hizmeti
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %} 

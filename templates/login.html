@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Giriş Yap - Elohab Akademi{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-sign-in-alt me-3"></i>
+                    Giriş Yap
+                </h1>
+                <p class="lead mb-4">
+                    Elohab Akademi hesabınıza giriş yaparak platform özelliklerinden yararlanın
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-light">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active text-light" aria-current="page">Giriş Yap</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Giriş Formu -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card feature-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-sign-in-alt fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-center text-success mb-4">Hesabınıza Giriş Yapın</h2>
+                        <p class="text-center text-muted mb-4">
+                            Kullanıcı adı ve şifrenizi girerek platforma erişim sağlayın
+                        </p>
+                        
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">
+                                    <i class="fas fa-user me-2 text-success"></i>Kullanıcı Adı
+                                </label>
+                                <input type="text" class="form-control" id="username" name="username" 
+                                       placeholder="Kullanıcı adınızı girin" required>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-2 text-success"></i>Şifre
+                                </label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="Şifrenizi girin" required>
+                            </div>
+                            
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+                                </button>
+                            </div>
+                            
+                            <div class="text-center">
+                                <p class="text-muted mb-0">
+                                    Hesabınız yok mu? 
+                                    <a href="{{ url_for('register') }}" class="text-success text-decoration-none">
+                                        Üye olun
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Admin Girişi -->
+                <div class="card feature-card mt-4">
+                    <div class="card-body text-center">
+                        <h4 class="text-success mb-3">
+                            <i class="fas fa-cog me-2"></i>
+                            Admin Girişi
+                        </h4>
+                        <p class="text-muted mb-3">
+                            Platform yönetimi için admin girişi yapın
+                        </p>
+                        <a href="{{ url_for('admin_login') }}" class="btn btn-outline-success">
+                            <i class="fas fa-cog me-2"></i>Admin Paneli
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Özellikler -->
+                <div class="card feature-card mt-4">
+                    <div class="card-body">
+                        <h4 class="text-center text-success mb-3">
+                            <i class="fas fa-star me-2"></i>
+                            Giriş Yaparak Erişebileceğiniz Özellikler
+                        </h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Kişiselleştirilmiş içerik</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Favori dersler</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">İlerleme takibi</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Mentorluk randevuları</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Bildirimler</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Topluluk forumu</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

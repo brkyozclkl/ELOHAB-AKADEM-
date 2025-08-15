@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Hakkımızda - Elohab Akademi{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-info-circle me-3"></i>
+                    Hakkımızda
+                </h1>
+                <p class="lead mb-4">
+                    Elohab Akademi'nin hikayesi ve misyonu hakkında detaylı bilgi
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-light">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active text-light" aria-current="page">Hakkımızda</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ana İçerik -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Misyon -->
+                <div class="card feature-card mb-5">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-bullseye fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-center text-success mb-4">Misyonumuz</h2>
+                        <p class="lead text-center text-muted mb-4">
+                            Elektronik ve Haberleşme Mühendisliği öğrencilerinin akademik başarılarını 
+                            artırmak ve bilgi paylaşımını teşvik etmek
+                        </p>
+                        <p class="text-muted">
+                            Elohab Akademi, öğrencilerin eğitim süreçlerinde karşılaştıkları zorlukları 
+                            aşmalarına yardımcı olmak amacıyla kurulmuştur. Platformumuz, sadece bilgi 
+                            aktarımı değil, aynı zamanda öğrenciler arasında güçlü bir topluluk ruhu 
+                            oluşturmayı hedeflemektedir.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Vizyon -->
+                <div class="card feature-card mb-5">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-eye fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-center text-success mb-4">Vizyonumuz</h2>
+                        <p class="lead text-center text-muted mb-4">
+                            Türkiye'nin en kapsamlı ve güvenilir elektronik mühendisliği eğitim platformu olmak
+                        </p>
+                        <p class="text-muted">
+                            Gelecekte, platformumuzu sadece Elektronik ve Haberleşme Mühendisliği ile 
+                            sınırlı tutmayıp, diğer mühendislik dallarını da kapsayacak şekilde genişletmeyi 
+                            planlıyoruz. Amacımız, tüm mühendislik öğrencilerine kaliteli eğitim kaynakları 
+                            sunmak ve akademik mükemmelliği desteklemektir.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Değerlerimiz -->
+                <div class="card feature-card mb-5">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-heart fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-center text-success mb-4">Değerlerimiz</h2>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="text-center p-3">
+                                    <i class="fas fa-shield-alt fa-2x text-success mb-3"></i>
+                                    <h5 class="text-success">Güvenilirlik</h5>
+                                    <p class="text-muted small">
+                                        Sunduğumuz tüm içeriklerin doğruluğunu ve güncelliğini garanti ediyoruz
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-center p-3">
+                                    <i class="fas fa-users fa-2x text-success mb-3"></i>
+                                    <h5 class="text-success">Topluluk</h5>
+                                    <p class="text-muted small">
+                                        Öğrenciler arasında güçlü bağlar kurmayı ve bilgi paylaşımını destekliyoruz
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-center p-3">
+                                    <i class="fas fa-lightbulb fa-2x text-success mb-3"></i>
+                                    <h5 class="text-success">İnovasyon</h5>
+                                    <p class="text-muted small">
+                                        Sürekli gelişim ve yenilikçi eğitim yöntemleri kullanıyoruz
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="text-center p-3">
+                                    <i class="fas fa-handshake fa-2x text-success mb-3"></i>
+                                    <h5 class="text-success">Yardımlaşma</h5>
+                                    <p class="text-muted small">
+                                        Akademi kurulu ama yardımlaşma için tasarlandı prensibiyle hareket ediyoruz
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hikayemiz -->
+                <div class="card feature-card mb-5">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-book-open fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-center text-success mb-4">Hikayemiz</h2>
+                        <p class="text-muted">
+                            Elohab Akademi, 2024 yılında Elektronik ve Haberleşme Mühendisliği öğrencilerinin 
+                            ihtiyaçlarını karşılamak amacıyla kurulmuştur. Platformumuz, öğrencilerin 
+                            karşılaştığı zorlukları gözlemleyen ve bu zorluklara çözüm üretmeye kararlı 
+                            bir grup tarafından geliştirilmiştir.
+                        </p>
+                        <p class="text-muted">
+                            Başlangıçta sadece temel ders notları ve çıkmış sorular sunan platformumuz, 
+                            zamanla mentorluk hizmetleri, proje örnekleri ve interaktif öğrenme araçları 
+                            ile zenginleştirilmiştir. Bugün, binlerce öğrenciye hizmet veren, 
+                            güvenilir ve kapsamlı bir eğitim platformu haline gelmiştir.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- İstatistikler -->
+                <div class="card bg-light border-0 mb-5">
+                    <div class="card-body">
+                        <h3 class="text-center text-success mb-4">
+                            <i class="fas fa-chart-bar me-2"></i>
+                            Platform İstatistikleri
+                        </h3>
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-book fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">50+</h4>
+                                    <p class="text-muted mb-0">Ders</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-sticky-note fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">100+</h4>
+                                    <p class="text-muted mb-0">Ders Notu</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-question-circle fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">200+</h4>
+                                    <p class="text-muted mb-0">Çıkmış Soru</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="p-3">
+                                    <i class="fas fa-users fa-2x text-success mb-2"></i>
+                                    <h4 class="text-success">3</h4>
+                                    <p class="text-muted mb-0">Mentor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İletişim -->
+                <div class="card feature-card">
+                    <div class="card-body text-center">
+                        <div class="mb-4">
+                            <i class="fas fa-envelope fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-success mb-4">Bizimle İletişime Geçin</h2>
+                        <p class="text-muted mb-4">
+                            Sorularınız, önerileriniz veya geri bildirimleriniz için bizimle iletişime geçebilirsiniz. 
+                            Platformumuzu geliştirmek için sizin görüşleriniz bizim için çok değerli.
+                        </p>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="{{ url_for('grade_page', grade=1) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>1. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('grade_page', grade=2) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>2. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('grade_page', grade=3) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>3. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('grade_page', grade=4) }}" class="btn btn-success">
+                                <i class="fas fa-book me-2"></i>4. Sınıf Dersleri
+                            </a>
+                            <a href="{{ url_for('mentorship') }}" class="btn btn-success">
+                                <i class="fas fa-users me-2"></i>Mentorluk Hizmeti
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

@@ -1,63 +1,77 @@
 {% extends "base.html" %}
 
-{% block title %}Ana Sayfa - Elohab Bölümü{% endblock %}
+{% block title %}Elohab Akademi - Ana Sayfa{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero-section">
-    <div class="container text-center">
-        <h1 class="display-4 fw-bold mb-4">Elohab Bölümü</h1>
-        <p class="lead mb-4">Elektrik-Elektronik Mühendisliği öğrencileri için kapsamlı kaynak platformu</p>
+<section class="hero-section text-center">
+    <div class="container">
         <div class="row justify-content-center">
-            <div class="col-md-8">
-                <p class="mb-4">1. sınıftan 4. sınıfa kadar tüm ders notları, çıkmış sorular, projeler ve mentorluk hizmetleri</p>
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-graduation-cap me-3"></i>
+                    Elohab Akademi'ye Hoş Geldiniz
+                </h1>
+                <p class="lead mb-5">
+                    Elektronik ve Haberleşme Mühendisliği öğrencileri için kapsamlı kaynak platformu. 
+                    Akademi kurulu ama yardımlaşma için tasarlandı.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>Üye Ol
+                    </a>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Giriş Yap
+                    </a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Sınıf Seçimi -->
+<!-- Dersler Section -->
 <section class="py-5">
     <div class="container">
-        <h2 class="text-center mb-5">Sınıf Seçimi</h2>
-        <div class="row">
-            <div class="col-md-3 mb-4">
-                <div class="card grade-card h-100 text-center">
-                    <div class="card-body">
-                        <i class="fas fa-star fa-3x mb-3"></i>
-                        <h4 class="card-title">1. Sınıf</h4>
-                        <p class="card-text">Temel mühendislik dersleri</p>
-                        <a href="{{ url_for('grade_page', grade=1) }}" class="btn btn-light">Görüntüle</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="card grade-card h-100 text-center">
-                    <div class="card-body">
-                        <i class="fas fa-star fa-3x mb-3"></i>
-                        <h4 class="card-title">2. Sınıf</h4>
-                        <p class="card-text">İleri mühendislik dersleri</p>
-                        <a href="{{ url_for('grade_page', grade=2) }}" class="btn btn-light">Görüntüle</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="card grade-card h-100 text-center">
-                    <div class="card-body">
-                        <i class="fas fa-star fa-3x mb-3"></i>
-                        <h4 class="card-title">3. Sınıf</h4>
-                        <p class="card-text">Uzmanlık dersleri</p>
-                        <a href="{{ url_for('grade_page', grade=3) }}" class="btn btn-light">Görüntüle</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="card grade-card h-100 text-center">
-                    <div class="card-body">
-                        <i class="fas fa-star fa-3x mb-3"></i>
-                        <h4 class="card-title">4. Sınıf</h4>
-                        <p class="card-text">Bitirme projeleri</p>
-                        <a href="{{ url_for('grade_page', grade=4) }}" class="btn btn-light">Görüntüle</a>
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark">
+                <i class="fas fa-book-open me-3 text-success"></i>
+                Derslerinizi Seçin
+            </h2>
+            <p class="lead text-muted">
+                Sınıfınıza göre derslerinizi görüntüleyin, notları ve çıkmış soruları inceleyin
+            </p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card feature-card">
+                    <div class="card-body text-center p-5">
+                        <div class="mb-4">
+                            <i class="fas fa-graduation-cap fa-4x text-success"></i>
+                        </div>
+                        <h3 class="text-success mb-4">Ders Seçimi</h3>
+                        <p class="text-muted mb-4">
+                            Üst menüdeki "Dersler" dropdown menüsünden sınıfınızı seçerek derslerinize erişebilirsiniz.
+                        </p>
+                        <div class="dropdown">
+                            <button class="btn btn-success btn-lg dropdown-toggle" type="button" id="derslerDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-book me-2"></i>Sınıf Seçin
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="derslerDropdown">
+                                <li><a class="dropdown-item" href="{{ url_for('grade_page', grade=1) }}">
+                                    <i class="fas fa-star me-2 text-warning"></i>1. Sınıf
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('grade_page', grade=2) }}">
+                                    <i class="fas fa-star me-2 text-warning"></i><i class="fas fa-star me-2 text-warning"></i>2. Sınıf
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('grade_page', grade=3) }}">
+                                    <i class="fas fa-star me-2 text-warning"></i><i class="fas fa-star me-2 text-warning"></i><i class="fas fa-star me-2 text-warning"></i>3. Sınıf
+                                </a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('grade_page', grade=4) }}">
+                                    <i class="fas fa-star me-2 text-warning"></i><i class="fas fa-star me-2 text-warning"></i><i class="fas fa-star me-2 text-warning"></i><i class="fas fa-star me-2 text-warning"></i>4. Sınıf
+                                </a></li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -65,60 +79,84 @@
     </div>
 </section>
 
-<!-- Özellikler -->
+<!-- Özellikler Section -->
 <section class="py-5 bg-light">
     <div class="container">
-        <h2 class="text-center mb-5">Platform Özellikleri</h2>
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center">
-                        <i class="fas fa-book fa-3x text-primary mb-3"></i>
-                        <h5 class="card-title">Ders Notları</h5>
-                        <p class="card-text">Tüm sınıflar için detaylı ders notları ve açıklamalar</p>
-                        <a href="{{ url_for('notes') }}" class="btn btn-primary">İncele</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center">
-                        <i class="fas fa-question-circle fa-3x text-success mb-3"></i>
-                        <h5 class="card-title">Çıkmış Sorular</h5>
-                        <p class="card-text">Geçmiş yıllarda çıkan sınav soruları ve çözümleri</p>
-                        <a href="{{ url_for('questions') }}" class="btn btn-success">İncele</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="card feature-card h-100">
-                    <div class="card-body text-center">
-                        <i class="fas fa-project-diagram fa-3x text-warning mb-3"></i>
-                        <h5 class="card-title">Projeler</h5>
-                        <p class="card-text">Sınıf bazlı proje örnekleri ve açıklamaları</p>
-                        <a href="{{ url_for('projects') }}" class="btn btn-warning">İncele</a>
-                    </div>
-                </div>
-            </div>
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark">
+                <i class="fas fa-tools me-3 text-success"></i>
+                Platform Özellikleri
+            </h2>
+            <p class="lead text-muted">
+                Elohab Akademi'nin sunduğu kapsamlı özellikler
+            </p>
         </div>
-        <div class="row mt-4">
-            <div class="col-md-6 mb-4">
+        
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center">
-                        <i class="fas fa-users fa-3x text-info mb-3"></i>
-                        <h5 class="card-title">Mentorluk</h5>
-                        <p class="card-text">Uzman akademisyenlerden birebir mentorluk hizmeti</p>
-                        <a href="{{ url_for('mentorship') }}" class="btn btn-info">İncele</a>
+                        <div class="mb-3">
+                            <i class="fas fa-graduation-cap fa-3x text-success"></i>
+                        </div>
+                        <h4 class="card-title">Sınıf Bazlı Dersler</h4>
+                        <p class="card-text">
+                            Her sınıf için özel olarak düzenlenmiş ders programları ve içerikler
+                        </p>
+                        <a href="{{ url_for('grade_page', grade=1) }}" class="btn btn-outline-success">
+                            <i class="fas fa-arrow-right me-2"></i>Dersleri Gör
+                        </a>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 mb-4">
+            
+            <div class="col-md-6 col-lg-4">
                 <div class="card feature-card h-100">
                     <div class="card-body text-center">
-                        <i class="fas fa-chart-line fa-3x text-danger mb-3"></i>
-                        <h5 class="card-title">İstatistikler</h5>
-                        <p class="card-text">Ders başarı oranları ve öğrenci performans analizleri</p>
-                        <a href="#" class="btn btn-danger">İncele</a>
+                        <div class="mb-3">
+                            <i class="fas fa-project-diagram fa-3x text-success"></i>
+                        </div>
+                        <h4 class="card-title">Projeler</h4>
+                        <p class="card-text">
+                            Sınıf seviyelerine uygun proje örnekleri ve uygulama projeleri
+                        </p>
+                        <a href="{{ url_for('projects') }}" class="btn btn-outline-success">
+                            <i class="fas fa-arrow-right me-2"></i>Projeleri İncele
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-users fa-3x text-success"></i>
+                        </div>
+                        <h4 class="card-title">Mentorluk</h4>
+                        <p class="card-text">
+                            Deneyimli mentorlar ile birebir görüşme ve akademik destek
+                        </p>
+                        <a href="{{ url_for('mentorship') }}" class="btn btn-outline-success">
+                            <i class="fas fa-arrow-right me-2"></i>Mentorları Gör
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-success"></i>
+                        </div>
+                        <h4 class="card-title">Güvenli Platform</h4>
+                        <p class="card-text">
+                            Üye olarak güvenli bir şekilde platform özelliklerinden yararlanın
+                        </p>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-success">
+                            <i class="fas fa-arrow-right me-2"></i>Üye Ol
+                        </a>
                     </div>
                 </div>
             </div>
@@ -126,45 +164,30 @@
     </div>
 </section>
 
-<!-- İstatistikler -->
+<!-- Hakkımızda Section -->
 <section class="py-5">
     <div class="container">
-        <h2 class="text-center mb-5">Platform İstatistikleri</h2>
-        <div class="row text-center">
-            <div class="col-md-3 mb-4">
-                <div class="card border-0">
-                    <div class="card-body">
-                        <i class="fas fa-book-open fa-3x text-primary mb-3"></i>
-                        <h3 class="text-primary">50+</h3>
-                        <p class="card-text">Ders Notu</p>
-                    </div>
-                </div>
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h2 class="display-5 fw-bold text-dark mb-4">
+                    <i class="fas fa-info-circle me-3 text-success"></i>
+                    Hakkımızda
+                </h2>
+                <p class="lead text-muted mb-4">
+                    Elohab Akademi, Elektronik ve Haberleşme Mühendisliği öğrencileri için özel olarak tasarlanmış 
+                    bir platformdur. Akademi kurulu ama yardımlaşma için tasarlandı.
+                </p>
+                <p class="text-muted mb-4">
+                    Amacımız, öğrencilerin akademik başarılarını artırmak, bilgi paylaşımını teşvik etmek 
+                    ve mühendislik eğitiminde kaliteyi yükseltmektir.
+                </p>
+                <a href="{{ url_for('about') }}" class="btn btn-success btn-lg">
+                    <i class="fas fa-info-circle me-2"></i>Daha Fazla Bilgi
+                </a>
             </div>
-            <div class="col-md-3 mb-4">
-                <div class="card border-0">
-                    <div class="card-body">
-                        <i class="fas fa-question fa-3x text-success mb-3"></i>
-                        <h3 class="text-success">200+</h3>
-                        <p class="card-text">Çıkmış Soru</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="card border-0">
-                    <div class="card-body">
-                        <i class="fas fa-project-diagram fa-3x text-warning mb-3"></i>
-                        <h3 class="text-warning">30+</h3>
-                        <p class="card-text">Proje</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 mb-4">
-                <div class="card border-0">
-                    <div class="card-body">
-                        <i class="fas fa-user-graduate fa-3x text-info mb-3"></i>
-                        <h3 class="text-info">15+</h3>
-                        <p class="card-text">Mentor</p>
-                    </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-university fa-8x text-success opacity-75"></i>
                 </div>
             </div>
         </div>

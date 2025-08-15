@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Üye Ol - Elohab Akademi{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-user-plus me-3"></i>
+                    Üye Ol
+                </h1>
+                <p class="lead mb-4">
+                    Elohab Akademi'ye üye olarak tüm özelliklere erişim sağlayın
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-light">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active text-light" aria-current="page">Üye Ol</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Üye Olma Formu -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card feature-card">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-plus fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-center text-success mb-4">Hesap Oluştur</h2>
+                        <p class="text-center text-muted mb-4">
+                            Elohab Akademi'ye üye olarak ders notları, çıkmış sorular ve projelerden yararlanın
+                        </p>
+                        
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">
+                                    <i class="fas fa-user me-2 text-success"></i>Kullanıcı Adı
+                                </label>
+                                <input type="text" class="form-control" id="username" name="username" 
+                                       placeholder="Kullanıcı adınızı girin" required>
+                                <div class="form-text">
+                                    Kullanıcı adınız benzersiz olmalıdır
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2 text-success"></i>E-posta Adresi
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" 
+                                       placeholder="E-posta adresinizi girin" required>
+                                <div class="form-text">
+                                    Geçerli bir e-posta adresi girin
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-2 text-success"></i>Şifre
+                                </label>
+                                <input type="password" class="form-control" id="password" name="password" 
+                                       placeholder="Şifrenizi girin" required>
+                                <div class="form-text">
+                                    En az 6 karakter olmalıdır
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="fas fa-lock me-2 text-success"></i>Şifre Tekrarı
+                                </label>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" 
+                                       placeholder="Şifrenizi tekrar girin" required>
+                                <div class="form-text">
+                                    Şifrenizi doğrulamak için tekrar girin
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-user-plus me-2"></i>Üye Ol
+                                </button>
+                            </div>
+                            
+                            <div class="text-center">
+                                <p class="text-muted mb-0">
+                                    Zaten hesabınız var mı? 
+                                    <a href="{{ url_for('login') }}" class="text-success text-decoration-none">
+                                        Giriş yapın
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Özellikler -->
+                <div class="card feature-card mt-4">
+                    <div class="card-body">
+                        <h4 class="text-center text-success mb-3">
+                            <i class="fas fa-star me-2"></i>
+                            Üye Olarak Neler Kazanırsınız?
+                        </h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Tüm ders notlarına erişim</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Çıkmış sorular ve çözümler</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Proje örnekleri</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Mentorluk hizmetleri</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Sınıf bazlı ders programları</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    <span class="small">Güncel içerikler</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %} 

@@ -1,216 +1,337 @@
 {% extends "base.html" %}
 
-{% block title %}Mentorluk - Elohab Bölümü{% endblock %}
+{% block title %}Mentorluk - Elohab Akademi{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row">
-        <div class="col-12">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ url_for('index') }}">Ana Sayfa</a></li>
-                    <li class="breadcrumb-item active">Mentorluk</li>
-                </ol>
-            </nav>
-            
-            <h1 class="mb-4">Mentorluk Hizmeti</h1>
-            
-            <!-- Hero Section -->
-            <div class="card bg-gradient text-white mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                <div class="card-body text-center py-5">
-                    <h2 class="mb-3">Uzman Akademisyenlerden Birebir Mentorluk</h2>
-                    <p class="lead mb-4">Elektrik-Elektronik Mühendisliği alanında uzman akademisyenlerimizden aldığınız mentorluk ile akademik ve kariyer hedeflerinize ulaşın.</p>
-                    <div class="row justify-content-center">
-                        <div class="col-md-8">
-                            <div class="row text-center">
-                                <div class="col-md-3 mb-3">
-                                    <i class="fas fa-graduation-cap fa-2x mb-2"></i>
-                                    <h5>Akademik Destek</h5>
-                                </div>
-                                <div class="col-md-3 mb-3">
-                                    <i class="fas fa-lightbulb fa-2x mb-2"></i>
-                                    <h5>Proje Danışmanlığı</h5>
-                                </div>
-                                <div class="col-md-3 mb-3">
-                                    <i class="fas fa-briefcase fa-2x mb-2"></i>
-                                    <h5>Kariyer Rehberliği</h5>
-                                </div>
-                                <div class="col-md-3 mb-3">
-                                    <i class="fas fa-users fa-2x mb-2"></i>
-                                    <h5>Birebir Görüşme</h5>
-                                </div>
-                            </div>
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-users me-3"></i>
+                    Mentorluk Hizmeti
+                </h1>
+                <p class="lead mb-4">
+                    Deneyimli mentorlar ile birebir görüşme ve akademik destek alın
+                </p>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center">
+                        <li class="breadcrumb-item"><a href="{{ url_for('index') }}" class="text-light">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active text-light" aria-current="page">Mentorluk</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mentorlar Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark">
+                <i class="fas fa-star me-3 text-success"></i>
+                Uzman Mentorlarımız
+            </h2>
+            <p class="lead text-muted">
+                Elektronik ve Haberleşme Mühendisliği alanında uzman mentorlarımızla tanışın
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Bedirhan Durmuş -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <img src="https://via.placeholder.com/150/28a745/ffffff?text=BD" 
+                                 alt="Bedirhan Durmuş" class="rounded-circle img-fluid" style="width: 120px; height: 120px;">
+                        </div>
+                        <h4 class="text-success mb-2">Bedirhan Durmuş</h4>
+                        <p class="text-muted mb-3">
+                            <i class="fas fa-graduation-cap me-2"></i>
+                            Elektronik ve Haberleşme
+                        </p>
+                        <p class="text-muted mb-4">
+                            Elektronik devre tasarımı ve haberleşme sistemleri konularında mentorluk yapmaktayım. 
+                            Öğrencilerin proje geliştirme ve teknik becerilerini geliştirmelerine yardımcı oluyorum.
+                        </p>
+                        <div class="d-grid">
+                            <a href="mailto:bedirhan.durmus@elohab.edu.tr" class="btn btn-success">
+                                <i class="fas fa-envelope me-2"></i>İletişime Geç
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <!-- Mentorlar -->
-            {% if mentors %}
-                <h3 class="mb-4">Mevcut Mentorlar</h3>
-                <div class="row">
-                    {% for mentor in mentors %}
-                    <div class="col-md-6 col-lg-4 mb-4">
-                        <div class="card h-100 shadow-sm">
-                            <div class="card-body text-center">
-                                <div class="mb-3">
-                                    <i class="fas fa-user-graduate fa-4x text-info"></i>
-                                </div>
-                                <h5 class="card-title text-primary">{{ mentor.mentor_name }}</h5>
-                                <p class="card-text text-muted">{{ mentor.subject }}</p>
-                                <p class="card-text">{{ mentor.description }}</p>
-                                <div class="mb-3">
-                                    <span class="badge bg-info">{{ mentor.subject }}</span>
-                                </div>
-                                <button class="btn btn-info btn-sm w-100" data-bs-toggle="modal" data-bs-target="#mentorModal{{ mentor.id }}">
-                                    <i class="fas fa-info-circle me-1"></i>Detay Bilgi
-                                </button>
-                            </div>
+
+            <!-- Ömer Güzeller -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <img src="https://via.placeholder.com/150/20c997/ffffff?text=OG" 
+                                 alt="Ömer Güzeller" class="rounded-circle img-fluid" style="width: 120px; height: 120px;">
                         </div>
-                    </div>
-                    
-                    <!-- Modal -->
-                    <div class="modal fade" id="mentorModal{{ mentor.id }}" tabindex="-1">
-                        <div class="modal-dialog">
-                            <div class="modal-content">
-                                <div class="modal-header">
-                                    <h5 class="modal-title">{{ mentor.mentor_name }}</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                </div>
-                                <div class="modal-body">
-                                    <div class="text-center mb-3">
-                                        <i class="fas fa-user-graduate fa-3x text-info"></i>
-                                    </div>
-                                    <h6 class="text-primary">Uzmanlık Alanı:</h6>
-                                    <p>{{ mentor.subject }}</p>
-                                    
-                                    <h6 class="text-success">Mentorluk Açıklaması:</h6>
-                                    <p>{{ mentor.description }}</p>
-                                    
-                                    <h6 class="text-info">İletişim:</h6>
-                                    <p><i class="fas fa-envelope me-2"></i>{{ mentor.contact }}</p>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
-                                    <a href="mailto:{{ mentor.contact }}" class="btn btn-primary">
-                                        <i class="fas fa-envelope me-1"></i>E-posta Gönder
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            {% else %}
-                <div class="alert alert-info">
-                    <i class="fas fa-info-circle me-2"></i>
-                    Henüz mentor eklenmemiş.
-                </div>
-            {% endif %}
-            
-            <!-- Mentorluk Süreci -->
-            <div class="mt-5">
-                <h3>Mentorluk Süreci</h3>
-                <div class="row">
-                    <div class="col-md-3 mb-4">
-                        <div class="card border-0 bg-light text-center">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <i class="fas fa-search fa-3x text-primary"></i>
-                                </div>
-                                <h5>1. Mentor Seçimi</h5>
-                                <p class="small">Uzmanlık alanınıza uygun mentoru seçin</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 mb-4">
-                        <div class="card border-0 bg-light text-center">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <i class="fas fa-calendar fa-3x text-success"></i>
-                                </div>
-                                <h5>2. Randevu Alma</h5>
-                                <p class="small">Mentor ile uygun zaman için randevu alın</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 mb-4">
-                        <div class="card border-0 bg-light text-center">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <i class="fas fa-comments fa-3x text-warning"></i>
-                                </div>
-                                <h5>3. Görüşme</h5>
-                                <p class="small">Birebir veya online görüşme yapın</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 mb-4">
-                        <div class="card border-0 bg-light text-center">
-                            <div class="card-body">
-                                <div class="mb-3">
-                                    <i class="fas fa-chart-line fa-3x text-info"></i>
-                                </div>
-                                <h5>4. Takip</h5>
-                                <p class="small">Önerileri uygulayın ve gelişimi takip edin</p>
-                            </div>
+                        <h4 class="text-success mb-2">Ömer Güzeller</h4>
+                        <p class="text-muted mb-3">
+                            <i class="fas fa-graduation-cap me-2"></i>
+                            Matematik ve Fizik
+                        </p>
+                        <p class="text-muted mb-4">
+                            Matematik ve fizik temelleri konularında mentorluk yapmaktayım. 
+                            Öğrencilerin analitik düşünme becerilerini geliştirmelerine ve zorlu konuları anlamalarına yardımcı oluyorum.
+                        </p>
+                        <div class="d-grid">
+                            <a href="mailto:omer.guzeller@elohab.edu.tr" class="btn btn-success">
+                                <i class="fas fa-envelope me-2"></i>İletişime Geç
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-            
-            <!-- Mentorluk Avantajları -->
-            <div class="mt-5">
-                <h3>Mentorluk Avantajları</h3>
-                <div class="row">
-                    <div class="col-md-6 mb-4">
-                        <div class="card border-0 bg-light">
-                            <div class="card-body">
-                                <h6 class="text-primary"><i class="fas fa-check-circle me-2"></i>Kişiselleştirilmiş Öğrenme</h6>
-                                <p class="small">Size özel öğrenme planı ve hedefler belirlenir</p>
-                            </div>
+
+            <!-- Berkay Özçelikel -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 text-center">
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <img src="https://via.placeholder.com/150/17a2b8/ffffff?text=BO" 
+                                 alt="Berkay Özçelikel" class="rounded-circle img-fluid" style="width: 120px; height: 120px;">
                         </div>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <div class="card border-0 bg-light">
-                            <div class="card-body">
-                                <h6 class="text-success"><i class="fas fa-check-circle me-2"></i>Pratik Deneyim</h6>
-                                <p class="small">Teorik bilgileri pratik uygulamalarla pekiştirin</p>
-                            </div>
+                        <h4 class="text-success mb-2">Berkay Özçelikel</h4>
+                        <p class="text-muted mb-3">
+                            <i class="fas fa-graduation-cap me-2"></i>
+                            Bilgisayar ve Programlama
+                        </p>
+                        <p class="text-muted mb-4">
+                            Bilgisayar programlama, algoritma tasarımı ve yazılım geliştirme konularında mentorluk yapmaktayım. 
+                            Öğrencilerin kodlama becerilerini geliştirmelerine yardımcı oluyorum.
+                        </p>
+                        <div class="d-grid">
+                            <a href="mailto:berkay.ozcelikel@elohab.edu.tr" class="btn btn-success">
+                                <i class="fas fa-envelope me-2"></i>İletişime Geç
+                            </a>
                         </div>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <div class="card border-0 bg-light">
-                            <div class="card-body">
-                                <h6 class="text-warning"><i class="fas fa-check-circle me-2"></i>Kariyer Rehberliği</h6>
-                                <p class="small">Gelecek kariyer hedefleriniz için rehberlik alın</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-4">
-                        <div class="card border-0 bg-light">
-                            <div class="card-body">
-                                <h6 class="text-info"><i class="fas fa-check-circle me-2"></i>Networking</h6>
-                                <p class="small">Akademik ve endüstriyel ağınızı genişletin</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- İletişim -->
-            <div class="mt-5">
-                <div class="card bg-light">
-                    <div class="card-body text-center">
-                        <h4>Mentorluk Hakkında Daha Fazla Bilgi</h4>
-                        <p class="mb-3">Mentorluk hizmeti hakkında detaylı bilgi almak için bizimle iletişime geçin.</p>
-                        <a href="mailto:mentorluk@elohab.edu.tr" class="btn btn-primary">
-                            <i class="fas fa-envelope me-2"></i>İletişime Geç
-                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
+
+<!-- Mentorluk Süreci Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark">
+                <i class="fas fa-route me-3 text-success"></i>
+                Mentorluk Süreci
+            </h2>
+            <p class="lead text-muted">
+                Mentorluk hizmetinden nasıl yararlanacağınızı öğrenin
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card text-center feature-card h-100">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-search fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">1. Mentor Seçimi</h5>
+                        <p class="text-muted small">
+                            İhtiyacınıza uygun mentoru seçin ve iletişime geçin
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center feature-card h-100">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-calendar-alt fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">2. Randevu Alma</h5>
+                        <p class="text-muted small">
+                            Mentor ile uygun bir zaman diliminde randevu alın
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center feature-card h-100">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-comments fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">3. Görüşme</h5>
+                        <p class="text-muted small">
+                            Mentor ile birebir görüşme yapın ve sorularınızı sorun
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center feature-card h-100">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="fas fa-lightbulb fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">4. Uygulama</h5>
+                        <p class="text-muted small">
+                            Mentorun önerilerini uygulayın ve gelişiminizi takip edin
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mentorluk Konuları Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark">
+                <i class="fas fa-book-open me-3 text-success"></i>
+                Mentorluk Konuları
+            </h2>
+            <p class="lead text-muted">
+                Hangi konularda mentorluk alabileceğinizi keşfedin
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-calculator fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">Matematik ve Fizik</h5>
+                        <ul class="list-unstyled text-muted">
+                            <li>• Matematik I, II, III, IV</li>
+                            <li>• Fizik I, II</li>
+                            <li>• Lineer Cebir</li>
+                            <li>• Olasılık Teorisi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-microchip fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">Elektronik ve Devreler</h5>
+                        <ul class="list-unstyled text-muted">
+                            <li>• Elektroniğe Giriş</li>
+                            <li>• Devre Analizi</li>
+                            <li>• Lojik Devreler</li>
+                            <li>• Sayısal Elektronik</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-broadcast-tower fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">Haberleşme Sistemleri</h5>
+                        <ul class="list-unstyled text-muted">
+                            <li>• Haberleşme Teorisi</li>
+                            <li>• Sayısal Haberleşme</li>
+                            <li>• Mikrodalga Tekniği</li>
+                            <li>• İşaret İşleme</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-code fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">Programlama ve Yazılım</h5>
+                        <ul class="list-unstyled text-muted">
+                            <li>• Bilgisayar Programlama</li>
+                            <li>• Mikroişlemciler</li>
+                            <li>• Algoritma Tasarımı</li>
+                            <li>• Yazılım Geliştirme</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-project-diagram fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">Proje Geliştirme</h5>
+                        <ul class="list-unstyled text-muted">
+                            <li>• Proje Planlama</li>
+                            <li>• Teknik Tasarım</li>
+                            <li>• Uygulama Geliştirme</li>
+                            <li>• Dokümantasyon</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="fas fa-graduation-cap fa-3x text-success"></i>
+                        </div>
+                        <h5 class="text-success">Kariyer Planlama</h5>
+                        <ul class="list-unstyled text-muted">
+                            <li>• Staj ve İş Deneyimi</li>
+                            <li>• Kariyer Yolları</li>
+                            <li>• Sektör Bilgisi</li>
+                            <li>• Networking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- İletişim Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card feature-card">
+                    <div class="card-body text-center p-5">
+                        <div class="mb-4">
+                            <i class="fas fa-envelope fa-3x text-success"></i>
+                        </div>
+                        <h2 class="text-success mb-4">Mentorluk Hizmetinden Yararlanın</h2>
+                        <p class="lead text-muted mb-4">
+                            Mentorlarımızla iletişime geçerek akademik gelişiminizi hızlandırın. 
+                            Sorularınız, projeleriniz veya kariyer planlarınız için destek alın.
+                        </p>
+                        <div class="d-flex justify-content-center gap-3 flex-wrap">
+                            <a href="mailto:mentorluk@elohab.edu.tr" class="btn btn-success btn-lg">
+                                <i class="fas fa-envelope me-2"></i>Genel İletişim
+                            </a>
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-success btn-lg">
+                                <i class="fas fa-home me-2"></i>Ana Sayfaya Dön
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %} 
